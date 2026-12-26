@@ -1,6 +1,6 @@
-# Running Instructions for D Language Platformer
+# Running the 2D Platformer Engine
 
-This document provides detailed instructions for setting up and running the D Language Platformer engine on different operating systems.
+This document provides detailed instructions for setting up and running the engine on different operating systems.
 
 ## Windows Setup
 
@@ -10,41 +10,29 @@ This document provides detailed instructions for setting up and running the D La
    - Open a command prompt and type `dub --version` to verify installation
 
 2. **SDL2 Setup**
-   - Download SDL2 development libraries for Windows from [libsdl.org](https://www.libsdl.org/download-2.0.php)
-   - Extract the archive
-   - Copy these files to your project directory:
-     - `SDL2.dll` (from x86 or x64 folder depending on your system)
-     - `SDL2.lib` (from lib folder)
-     - `SDL2main.lib` (from lib folder)
+   - Download the Windows runtime files for [SDL2](https://github.com/libsdl-org/SDL/releases) and [SDL2_image](https://github.com/libsdl-org/SDL_image/releases). Choose version 2 of each, not version 3.
+   - Copy `SDL2.dll` and `SDL2_image.dll` into the project folder. Use the x64 versions on a 64-bit system.
 
 3. **Running the Game**
    - Open a command prompt in the project directory
    - Run `dub run` to compile and run the game
    - Alternatively, run `dub build` to just compile the executable
 
-## macOS M1/M2 Setup
+## macOS Setup (Apple silicon)
 
 1. **Install D Language**
    ```bash
-   brew install ldc
+   brew install ldc dub
    ```
 
-2. **Install SDL2**
+2. **Install SDL2 and SDL2_image**
    ```bash
-   brew install sdl2
+   brew install sdl2 sdl2_image
    ```
 
-3. **Configure the Project for macOS**
-   - Ensure your `dub.json` file has the correct library paths for macOS:
-
-   ```json
-   "libs-osx": ["SDL2"],
-   "lflags-osx": ["-L/opt/homebrew/lib"],
-   ```
-
-4. **Running the Game**
+3. **Running the Game**
    ```bash
-   dub run
+   DYLD_LIBRARY_PATH=/opt/homebrew/lib dub run
    ```
 
 ## Game Controls
@@ -62,13 +50,10 @@ This document provides detailed instructions for setting up and running the D La
 ### Common Issues
 
 #### SDL2 Not Found
-- **Windows**: Ensure SDL2.dll is in the project directory or System32 folder
-- **macOS**: Verify SDL2 is installed with `brew list sdl2`
+- **Windows**: Make sure `SDL2.dll` and `SDL2_image.dll` are in the project folder
+- **macOS**: Check that both are installed with `brew list sdl2 sdl2_image`
 
 #### Compilation Errors
 - Make sure you are using a compatible D compiler (LDC2 recommended)
 - Run `dub clean` before rebuilding
 - Check dub.json configuration for correct dependencies
-
-#### Multiple Main Functions Error
-- If you encounter errors about multiple main functions, comment out the `main()` function in `headless.d` when running the graphical version

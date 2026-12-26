@@ -1,65 +1,66 @@
-# D Language Platformer Engine - Milestone 2
+# 2D Platformer Engine
 
-A 2D platformer engine built in D language using Entity Component System (ECS) architecture with SDL integration, inspired by NES Ninja Gaiden.
+A 2D platformer engine written in D with SDL2, built around an entity-component system. It includes a playable demo with enemies, inspired by the NES game *Ninja Gaiden*.
+
+Built by Mackie Taherian as a senior project at Yale University, January to May 2025.
+
+![The player facing an enemy below three platforms](docs/screenshot.png)
 
 ## Features
 
-### Milestone 1 Features (Completed)
-- Entity Component System (ECS) architecture
-- Basic player movement
-- Physics and collision detection
-- Jumping mechanics
-- Simple rendering system
+**Movement**
+- Variable jump height: hold the button longer to jump higher
+- Wall sliding and wall jumping
+- Dashing in any direction, with a cooldown
 
-### Milestone 2 Features (New)
-- Wall climbing and wall jumping mechanics
-- Advanced movement with air control
-- Combat system with combo attacks
-- Different attack types (ground, air, wall, dash)
-- Health and damage system
-- Visual feedback for different states
-- Improved animation system
-- Target dummies for combat testing
+**Combat**
+- Timed melee attack with its own hit area and cooldown
+- Health, damage and brief invulnerability after being hit
+- Enemies that move, attack and appear more often over time
+
+**Engine**
+- Entity-component system that separates data from behavior
+- Physics and collision detection
+- Sprite animation driven by player state
+- Camera that follows the player
+- Scene management
+- Gameplay settings loaded from `config.ini`, so movement and enemies can be tuned without recompiling
 
 ## Controls
 
-- **Movement**: Left/Right Arrow Keys
-- **Jump**: Z Key
-- **Attack**: X Key
-- **Dash**: Space Bar
-- **Reset Position**: R Key
-- **Toggle Debug Info**: F1 Key
-- **Exit**: Escape Key
+| Action | Key |
+| --- | --- |
+| Move | Left / Right arrows |
+| Jump | Z |
+| Attack | X |
+| Dash | Space (hold an arrow key to aim) |
+| Reset position | R |
+| Show or hide debug information | F1 |
+| Quit | Escape |
 
-## Running the Project
+## Running it
 
-For detailed setup and running instructions, see [RUNNING_INSTRUCTIONS.md](RUNNING_INSTRUCTIONS.md)
+You need a D compiler (LDC is recommended), SDL2 and SDL2_image. Then, from the project folder:
 
-## Game Mechanics
+```
+dub run
+```
 
-### Movement Mechanics
-- Variable jump height (hold to jump higher)
-- Wall sliding when against walls
-- Wall jumping
-- Air control
-- Momentum-based movement
+See [RUNNING_INSTRUCTIONS.md](RUNNING_INSTRUCTIONS.md) for setup steps and troubleshooting.
 
-### Combat System
-- Different attack types based on context (ground, air, wall)
-- Combo system with multiple attacks
-- Invulnerability frames
-- Health system
+## Project structure
 
-## Project Structure
-
-- `src/` - Main engine source code
-- `src/ecs/` - Entity Component System implementation
-- `src/ecs/components/` - Component definitions
-- `src/ecs/systems/` - System implementations
+| Folder | Contents |
+| --- | --- |
+| `src/` | Game loop, scenes, player, enemies and sprite handling |
+| `src/ecs/` | Entity-component system |
+| `src/ecs/components/` | Data for each entity, such as physics, input and animation |
+| `src/ecs/systems/` | Physics, collision, input, animation, camera and rendering |
+| `assets/` | Character sprites |
 
 ## Credits
 
 - Programming: Mackie Taherian
 - Character artwork: created by a third-party artist
 
-The MIT license covers the source code only. The character artwork in `assets/` is not included in that license and may not be reused without the artist's permission.
+The MIT license covers the source code only. The character artwork in `assets/`, also shown in the screenshot, is not included in that license and may not be reused without the artist's permission.
