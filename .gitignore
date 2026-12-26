@@ -1,0 +1,7 @@
+.dub/
+dlang_platformer
+*.exe
+*.pdb
+*.obj
+*.o
+.DS_Store
