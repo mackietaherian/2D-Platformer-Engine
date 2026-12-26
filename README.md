@@ -62,5 +62,6 @@ See [RUNNING_INSTRUCTIONS.md](RUNNING_INSTRUCTIONS.md) for setup steps and troub
 
 - Programming: Mackie Taherian
 - Character artwork: created by a third-party artist
+- AI tools were used to assist with parts of the code.
 
 The MIT license covers the source code only. The character artwork in `assets/`, also shown in the screenshot, is not included in that license and may not be reused without the artist's permission.
