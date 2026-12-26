@@ -394,7 +394,7 @@ class SpriteStateManager {
         bool stateChanged = false;
         if (currentStateName != "walking") {
             currentStateName = "walking";
-            currentState = &walkingState;
+            currentState = "walking" in states;
             stateChanged = true;
             writeln("[WALK-ULTRA-FIX] Forced state to walking");
         }
